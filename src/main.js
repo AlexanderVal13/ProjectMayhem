@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { earth } from './racetracks/earth';
 import { racerName1 } from './racers/racerName1';
+import PhysicsHandler from './physics/physics';
 
 const scene = new THREE.Scene();
 const FOV = 75;
@@ -19,6 +20,9 @@ scene.add( earth );
 scene.add( racerName1 );
 
 camera.position.z = 20;
+
+const physics = new PhysicsHandler();
+physics.init();
 
 function animate (time) {
   renderer.render( scene, camera );
